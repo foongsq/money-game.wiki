@@ -9,6 +9,7 @@
 | Design Decision   | Design decisions that I have made in the course of this project |
 | Security Concern   | Security related considerations/discussions |
 
+# Backend
 ## Best practice: Use the resource name as the api route name
 
 Eg. For a route that creates a new user in the database, use the route `/user` instead of `/createUser`.
@@ -42,10 +43,6 @@ stands for **Representational State Transfer**
 * **Uniform interface:** Allow standardized means of communicating between server and client, usually using HTTP with URI resources, CRUD, and JSON. (This is to decouple client from server).
 * **Layered system:** separates the different types of servers (eg. one for security, one for load balancing etc) 
 * **Code on demand:** ?
-
-## Technical: Caching for frontend*
-
-In my previous projects, I have come to realise that my websites have low performance (high latency) and I think that this is because I didn't do any caching on the frontend. Hence I want to do frontend caching for this project to increase performance.
 
 ## Read up: Load balancing
 
@@ -157,3 +154,12 @@ Babel is a JavaScript compiler. Babel is a toolchain that is mainly used to conv
 - Source code transformations (codemods)
 
 [Source](https://babeljs.io/docs/en/#babel-is-a-javascript-compiler)
+
+# Frontend
+
+## Technical: Caching for frontend*
+
+In my previous projects, I have come to realise that my websites have low performance (high latency) and I think that this is because I didn't do any caching on the frontend. Hence I want to do frontend caching for this project to increase performance.
+
+Caching provides speedy navigation and greater control over what is stored by avoiding unnecessary requests to the backend. The purpose of caching is to reduce the number of interactions between frontend and backend. For example, when you need the list of store items in homepage and also in products page, we don't want to be fetching the list of store items every time the user navigates from the homepage to the products page, so we cache it, and only fetch or update the cache when we update the data fetched. For my money game, there is nowhere the user can navigate to, hence caching will not benefit us in this aspect.
+
