@@ -15,3 +15,8 @@ Caching provides speedy navigation and greater control over what is stored by av
 **Cons:**
 - Greater implementation costs
 - Might seem redundant for this simple app
+
+## Concept: Vuex
+<p align="center">
+  <img src="./docs/images/backend_infra.png" alt="backend infrastructure" height="400px">
+</p>
