@@ -17,6 +17,6 @@ Caching provides speedy navigation and greater control over what is stored by av
 - Might seem redundant for this simple app
 
 ## Concept: Vuex
-<p align="center">
-  <img src="./docs/images/backend_infra.png" alt="backend infrastructure" height="400px">
-</p>
+
+This diagram gives a good overview of how vuex works. This was taken from [vuex official documentation](https://vuex.vuejs.org/#what-is-a-state-management-pattern).
+![Vuex Overview](https://github.com/foongsq/money-game/blob/master/docs/images/vuex_overview.png)
