@@ -143,3 +143,6 @@ Babel is a JavaScript compiler. Babel is a toolchain that is mainly used to conv
 
 [Source](https://babeljs.io/docs/en/#babel-is-a-javascript-compiler)
 
+## Best Practice: Using python decorators to reduce code duplication for authentication
+
+I realised that there was a lot of code duplication in my api in which I retrieved the jwt token from the cookies for every path and process to get user etc. So I went to search online and found that I could use python decorators `@auth_required` to abstract out all that logic into 1 reusable function. This made my code a lot more succint and readable.
