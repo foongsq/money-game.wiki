@@ -47,6 +47,7 @@ Containers isolate software from its environment and ensure that it works unifor
 ## Issue: IP whitelisting for database access
 
 I had to allocate my heroku api to an IP address so that I can whitelist it to access the mongodb database. If not, the database will refuse connection from my api. But when I tried to install a add-on to provide a static outbound IP address for your application, I realised most of them require payment or adding of a credit card, which I do not wish to provide at this point in time. Hence I decided to go with the riskier workaround of allowing access to the database from all IP addresses... >< I decided to do this because there will be no sensitive information stored in this database, hence I am taking this risk.
+[Source](https://www.mongodb.com/developer/how-to/use-atlas-on-heroku/)
 
 ## References
 - [All you need to know about WSGI youtube video](https://www.youtube.com/watch?v=UklcIDgHtwQ)
