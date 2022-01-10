@@ -26,7 +26,18 @@ WSGI takes it a step further to standardize the way that the script is called. T
 
 **Why do we need an application server?**
 
-We need gunicorn because loading external scripts takes a long time. The bottleneck of processing requests is the time it takes for web server to load python binary from hard drive and starting a new process (forking). Solution: pre-forking, starting the forking process when the web server is idle. Forking 3 times gives you 3 web server workers. Workers are in memory instances of python interpretor. pre-forking is web server functionality. NGINX cant prefork wsgi apps but can forward http requests to another web server (gunicorn which understands http requests) which can prefork your wsgi app.
+We need gunicorn because loading external scripts takes a long time. The bottleneck of processing requests is the time it takes for web server to load python binary from hard drive and starting a new process (forking). 
 
-References
+**Solution:** pre-forking, starting the forking process when the web server is idle. Forking 3 times gives you 3 web server workers. Workers are in memory instances of python interpretor. pre-forking is web server functionality. NGINX cant prefork WSGI apps but can forward HTTP requests to another web server (gunicorn which understands HTTP requests) which can prefork your WSGI app.
+
+## Concept: Web hosting
+
+DNS server translates domain into an IP address, its a form of mapping.
+
+
+
+## Concept: Containerization in Web development
+
+Containers isolate software from its environment and ensure that it works uniformly despite differences (eg. between development and production) ([Source](https://www.docker.com/resources/what-container)) Containers are a solution to the problem of how to get software to run reliably when moved from one computing environment to another. (eg. from physical machine to virtual machine in cloud)
+## References
 - [All you need to know about WSGI youtube video](https://www.youtube.com/watch?v=UklcIDgHtwQ)
