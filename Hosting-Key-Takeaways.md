@@ -44,5 +44,9 @@ Basically when you have the code for the website, you need to put that code onto
 
 Containers isolate software from its environment and ensure that it works uniformly despite differences (eg. between development and production) ([Source](https://www.docker.com/resources/what-container)) Containers are a solution to the problem of how to get software to run reliably when moved from one computing environment to another. (eg. from physical machine to virtual machine in cloud)
 
+## Issue: IP whitelisting for database access
+
+I had to allocate my heroku api to an IP address so that I can whitelist it to access the mongodb database. If not, the database will refuse connection from my api. But when I tried to install a add-on to provide a static outbound IP address for your application, I realised most of them require payment or adding of a credit card, which I do not wish to provide at this point in time. Hence I decided to go with the riskier workaround of allowing access to the database from all IP addresses... >< I decided to do this because there will be no sensitive information stored in this database, hence I am taking this risk.
+
 ## References
 - [All you need to know about WSGI youtube video](https://www.youtube.com/watch?v=UklcIDgHtwQ)
