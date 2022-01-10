@@ -4,19 +4,29 @@ I managed to host my database through MongoDB Atlas onto AWS provider using thei
 
 The backend API was served on green unicorn (gunicorn), a python web server gateway interface HTTP server.
 
-## Concept: WSGI
+## Concept: Web Communication
 
-Flask supports WSGI, WSGI is a communication protocol, between client web application and also server.
-
-## Concept: Web server
+**Why do we need a web server?**
 
 A web server like NGINX communicates with the outside world.
 
-When the browser generates html pages, nginx passes it to gunicorn and flask, then flask will generate another page and send it to gunicorn, and sends it back to nginx which sends it back to browser.
+Some browser requests (like html forms) don't have simple responses, so the browser needs to invoke an external script to process the html form input to get a response. In reality, the browser tells the web server that it wants to process a html form, then the web server forks a process (which inherits parent's environment variables, and executes the process to process a html form). 
 
-browser -> web server (nginx) --> application server (gunicorn) -(wsgi protocol)-> flask
+When the browser generates html pages, NGINX passes it to gunicorn and flask, then flask will generate another page and send it to gunicorn, and sends it back to NGINX which sends it back to browser.
 
-some browser requests (like html forms) dont have simple responses, so the browser needs to invoke an external script to process the html form input to get a response. in reality, the browser tells the web server that it wants to process a html form, then the web server forks a process (which inherits parent's environment variables, and executes the process to process a html form). Its hard to have a standardized script because everyone names environment variables differently, so cannot just fetch based on env variable name.
+![Web Communication](https://github.com/foongsq/money-game/blob/master/docs/images/web_communication.png)
 
-Hence Common Gateway Interface (CGI) was born, it standardizes the environment variables names and their purpose.
+**Why do we need CGI and WSGI?**
 
+Its hard to have a standardized script because everyone names environment variables differently, so cannot just fetch based on env variable name. Hence Common Gateway Interface (CGI) was born, it standardizes the environment variables names and their purpose.
+
+![Common Gateway Interface Examples](https://github.com/foongsq/money-game/blob/master/docs/images/cgi_egs.png)
+
+WSGI takes it a step further to standardize the way that the script is called. There will be a python function defined in the wsgi.py file, the first param is cgi env variables (in a python dictionary), then the second is another function that must be called once inside the python function. The purpose of WSGI is to standardize the way that external scripts are executed by web servers. Flask supports WSGI, WSGI is a communication protocol, between client web application and also server code.
+
+**Why do we need an application server?**
+
+We need gunicorn because loading external scripts takes a long time. The bottleneck of processing requests is the time it takes for web server to load python binary from hard drive and starting a new process (forking). Solution: pre-forking, starting the forking process when the web server is idle. Forking 3 times gives you 3 web server workers. Workers are in memory instances of python interpretor. pre-forking is web server functionality. NGINX cant prefork wsgi apps but can forward http requests to another web server (gunicorn which understands http requests) which can prefork your wsgi app.
+
+References
+- [All you need to know about WSGI youtube video](https://www.youtube.com/watch?v=UklcIDgHtwQ)
